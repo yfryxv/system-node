@@ -1,4 +1,5 @@
-require('dotenv').config();
+// Cargar variables de entorno desde config.env
+require('dotenv').config({ path: './config.env' });
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
@@ -38,6 +39,11 @@ app.get('/profile', async (req, res) => {
 const reportClientesRoutes = require('./routes/report_clientes');
 app.use('/', reportClientesRoutes);
 // Fin Reporte Clientes
+
+// Reporte de Productos
+const reportProductosRoutes = require('./routes/report_productos');
+app.use('/', reportProductosRoutes);
+// Fin Reporte Productos
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Servidor funcionando en http://localhost:${PORT}`));
